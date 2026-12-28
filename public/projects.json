@@ -1,0 +1,23 @@
+[
+    {
+        "title": "project-one",
+        "description": "A short description of what this project does.",
+        "language": "Python",
+        "progress": "active",
+        "aiUsage": "none"
+    },
+    {
+        "title": "project-two",
+        "description": "A short description of what this project does.",
+        "language": "JavaScript",
+        "progress": "paused",
+        "aiUsage": "some"
+    },
+    {
+        "title": "project-three",
+        "description": "A short description of what this project does.",
+        "language": "C",
+        "progress": "done",
+        "aiUsage": "all"
+    }
+]

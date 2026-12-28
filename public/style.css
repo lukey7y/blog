@@ -1,0 +1,161 @@
+:root {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --card: #131a22;
+    --border: #25402c;
+    --text: #c9d1d9;
+    --green: #3fb950;
+    --amber: #d29922;
+    --gray: #8b949e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--green);
+}
+
+h1 {
+    margin-bottom: 0.25rem;
+}
+
+h2 {
+    margin-top: 2.5rem;
+    font-size: 1.1rem;
+}
+
+h2::before {
+    content: "# " / "";
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.card p {
+    flex: 1;
+}
+
+.active {
+    color: var(--green);
+}
+
+.paused {
+    color: var(--amber);
+}
+
+.done {
+    color: var(--gray);
+}
+
+.card:hover,
+.card:focus-within {
+    border-color: var(--green);
+}
+
+.card-button,
+.close-button,
+.download-button {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Stretch the title button so the whole card is clickable */
+.card-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+dialog {
+    width: min(42rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--green);
+    border-radius: 4px;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+}
+
+dialog h2 {
+    margin-top: 0;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+}
+
+dt {
+    color: var(--gray);
+}
+
+dd {
+    margin: 0;
+}
+
+.long-description {
+    min-height: 16rem;
+    margin: 1rem 0;
+    padding: 0.75rem;
+    border: 1px dashed var(--border);
+    overflow-x: auto;
+}
+
+.close-button,
+.download-button {
+    color: var(--green);
+}
+
+.download-button:disabled {
+    color: var(--gray);
+    cursor: not-allowed;
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+}
