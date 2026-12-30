@@ -1,10 +1,10 @@
 [
     {
-        "title": "project-one",
-        "description": "A short description of what this project does.",
-        "language": "Python",
+        "title": "this-website",
+        "description": "A website to show all the projects I have done",
+        "language": "HTML, CSS, JS",
         "progress": "active",
-        "aiUsage": "none"
+        "aiUsage": "all"
     },
     {
         "title": "project-two",

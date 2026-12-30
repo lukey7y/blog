@@ -4,6 +4,25 @@ const AI_LABELS = {
     all: "All with AI",
 };
 
+const PROGRESS_LABELS = {
+    planned: "Planned",
+    active: "Active",
+    paused: "Paused",
+    done: "Done",
+};
+
+// Language name -> CSS class suffix
+const LANGUAGE_CLASSES = {
+    HTML: "html",
+    CSS: "css",
+    JS: "js",
+    JavaScript: "js",
+    C: "c",
+    Python: "python",
+    Rust: "rust",
+    Shell: "shell", 
+};
+
 const list = document.querySelector(".projects");
 const dialog = document.querySelector("#project-dialog");
 
@@ -12,6 +31,35 @@ function el(tag, text, className) {
     if (text) node.textContent = text;
     if (className) node.className = className;
     return node;
+}
+
+// Unknown values keep their raw text and the default gray
+function createTag(value, label, className) {
+    return el("span", `[${label ?? value}]`, label ? `tag ${className}` : "tag");
+}
+
+function progressTag({ progress }) {
+    return createTag(progress, PROGRESS_LABELS[progress], `progress-${progress}`);
+}
+
+function aiTag({ aiUsage }) {
+    return createTag(aiUsage, AI_LABELS[aiUsage], `ai-${aiUsage}`);
+}
+
+// language is a comma-separated string, with one tag for each entry
+function languageTags({ language }) {
+    return language.split(",").map((entry) => {
+        const name = entry.trim();
+        const key = LANGUAGE_CLASSES[name];
+        return createTag(name, key && name, `lang-${key}`);
+    });
+}
+
+// A <dd> holding one or more tags
+function tagCell(...tags) {
+    const cell = el("dd", "", "tags");
+    cell.append(...tags);
+    return cell;
 }
 
 function createCard(project) {
@@ -27,7 +75,7 @@ function createCard(project) {
     card.append(
         heading,
         el("p", project.description),
-        el("span", `[${project.progress}]`, `status ${project.progress}`),
+        progressTag(project),
     );
     return card;
 }
@@ -69,11 +117,11 @@ function openDialog(project) {
     const details = el("dl");
     details.append(
         el("dt", "Language"),
-        el("dd", project.language),
+        tagCell(...languageTags(project)),
         el("dt", "Progress"),
-        el("dd", project.progress, project.progress),
+        tagCell(progressTag(project)),
         el("dt", "AI usage"),
-        el("dd", AI_LABELS[project.aiUsage] ?? project.aiUsage),
+        tagCell(aiTag(project)),
     );
 
     const close = el("button", "[close]", "close-button");

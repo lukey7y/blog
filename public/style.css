@@ -7,6 +7,12 @@
     --green: #3fb950;
     --amber: #d29922;
     --gray: #8b949e;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --orange: #f0883e;
+    --yellow: #e3d34a;
+    --teal: #39c5cf;
 }
 
 * {
@@ -69,16 +75,58 @@ h2::before {
     flex: 1;
 }
 
-.active {
+.tag {
+    color: var(--gray);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+}
+
+.progress-active,
+.ai-none {
     color: var(--green);
 }
 
-.paused {
+.progress-paused,
+.ai-some {
     color: var(--amber);
 }
 
-.done {
-    color: var(--gray);
+.progress-planned,
+.lang-c {
+    color: var(--blue);
+}
+
+.progress-done,
+.lang-css {
+    color: var(--purple);
+}
+
+.ai-all {
+    color: var(--red);
+}
+
+.lang-html {
+    color: var(--orange);
+}
+
+.lang-js {
+    color: var(--yellow);
+}
+
+.lang-python {
+    color: var(--teal);
+}
+
+.lang-shell {
+    color: var(--green);
+}
+
+.lang-rust{
+    color: var(--orange); 
 }
 
 .card:hover,
