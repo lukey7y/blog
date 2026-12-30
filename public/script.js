@@ -66,11 +66,10 @@ function createCard(project) {
     const card = el("li", "", "card");
 
     const heading = el("h3");
-    const button = el("button", project.title, "card-button");
-    button.type = "button";
-    button.setAttribute("aria-haspopup", "dialog");
-    button.addEventListener("click", () => openDialog(project));
-    heading.append(button);
+    const link = el("a", project.title, "card-button");
+    link.href = projectHash(project);
+    link.setAttribute("aria-haspopup", "dialog");
+    heading.append(link);
 
     card.append(
         heading,
@@ -84,6 +83,24 @@ function createCard(project) {
 function projectPath(project, file) {
     return `projects/${encodeURIComponent(project.title)}/${file}`;
 }
+
+// The URL fragment that links to a project's dialog
+function projectHash(project) {
+    return `#${encodeURIComponent(project.title)}`;
+}
+
+// Opens or closes the dialog to match the URL
+function showProjectFromHash(projects) {
+    const project = projects.find((p) => projectHash(p) === location.hash);
+    if (project) openDialog(project);
+    else if (dialog.open) dialog.close();
+}
+
+// Drop the fragment when the dialog is closed with the button or Esc
+dialog.addEventListener("close", () => {
+    // Already gone if the dialog was closed by going Back
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+});
 
 function createDownloadButton(project) {
     const url = projectPath(project, "download.tar.xz");
@@ -122,7 +139,12 @@ function openDialog(project) {
         tagCell(progressTag(project)),
         el("dt", "AI usage"),
         tagCell(aiTag(project)),
+        el("dt", "Started"),
+        el("dd", project.started),
     );
+    if (project.finished) {
+        details.append(el("dt", "Finished"), el("dd", project.finished));
+    }
 
     const close = el("button", "[close]", "close-button");
     close.type = "button";
@@ -151,6 +173,8 @@ async function loadProjects() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const projects = await response.json();
         list.replaceChildren(...projects.map(createCard));
+        window.addEventListener("hashchange", () => showProjectFromHash(projects));
+        showProjectFromHash(projects);
     } catch (error) {
         console.error(error);
         list.replaceChildren(el("li", "Could not load projects."));

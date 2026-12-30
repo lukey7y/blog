@@ -145,7 +145,11 @@ h2::before {
     cursor: pointer;
 }
 
-/* Stretch the title button so the whole card is clickable */
+.card-button {
+    text-decoration: none;
+}
+
+/* Stretch the title link so the whole card is clickable */
 .card-button::after {
     content: "";
     position: absolute;

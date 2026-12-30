@@ -4,20 +4,24 @@
         "description": "A website to show all the projects I have done",
         "language": "HTML, CSS, JS",
         "progress": "active",
-        "aiUsage": "all"
+        "aiUsage": "all",
+        "started": "2026-12-28"
     },
     {
         "title": "project-two",
         "description": "A short description of what this project does.",
         "language": "JavaScript",
         "progress": "paused",
-        "aiUsage": "some"
+        "aiUsage": "some",
+        "started": "2026-12-28"
     },
     {
         "title": "project-three",
         "description": "A short description of what this project does.",
         "language": "C",
         "progress": "done",
-        "aiUsage": "all"
+        "aiUsage": "all",
+        "started": "2026-12-28",
+        "finished": "2026-12-30"
     }
 ]
