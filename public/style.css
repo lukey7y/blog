@@ -196,8 +196,17 @@ dd {
 }
 
 .close-button,
-.download-button {
+.download-button,
+.source-link {
     color: var(--green);
+}
+
+.source-link {
+    text-decoration: none;
+}
+
+.source-unavailable {
+    color: var(--gray);
 }
 
 .download-button:disabled {

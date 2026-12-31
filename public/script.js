@@ -127,6 +127,17 @@ function createDownloadButton(project) {
     return button;
 }
 
+// source is "Download", a URL, or "none"
+function createSourceControl({ title, source }) {
+    if (source === "Download") return createDownloadButton({ title });
+    if (/^https?:\/\//i.test(source)) {
+        const link = el("a", "[source]", "source-link");
+        link.href = source;
+        return link;
+    }
+    return el("span", "[Source not available]", "source-unavailable");
+}
+
 function openDialog(project) {
     const title = el("h2", project.title);
     title.id = "dialog-title";
@@ -161,7 +172,7 @@ function openDialog(project) {
     description.append(markdown);
 
     const actions = el("div", "", "dialog-actions");
-    actions.append(createDownloadButton(project), close);
+    actions.append(createSourceControl(project), close);
 
     dialog.replaceChildren(title, details, description, actions);
     dialog.showModal();

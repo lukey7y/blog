@@ -5,7 +5,8 @@
         "language": "HTML, CSS, JS",
         "progress": "active",
         "aiUsage": "all",
-        "started": "2026-12-28"
+        "started": "2026-12-28",
+        "source": "https://github.com/lukey7y/blog"
     },
     {
         "title": "project-two",
@@ -13,7 +14,8 @@
         "language": "JavaScript",
         "progress": "paused",
         "aiUsage": "some",
-        "started": "2026-12-28"
+        "started": "2026-12-28",
+        "source": "Download"
     },
     {
         "title": "project-three",
@@ -22,6 +24,7 @@
         "progress": "done",
         "aiUsage": "all",
         "started": "2026-12-28",
-        "finished": "2026-12-30"
+        "finished": "2026-12-30",
+        "source": "Download"
     }
 ]

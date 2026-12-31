@@ -31,7 +31,8 @@ data the site has about the Projects
 - started date
 - finished date ( optinal )
 - desc.md (ussally a copy of the README.md for the project)
-- download.tar.xz ( to download the source code, optinal )
+- source ( "Download", a URL, or "none" )
+- download.tar.xz ( to download the source code, only used when source is "Download" )
 
 for each tag in the .json file you can put anything, but there are color coding for some things and some values expand
  (registered color coded values & expansions)
