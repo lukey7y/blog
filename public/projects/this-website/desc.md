@@ -36,10 +36,10 @@ data the site has about the Projects
 
 for each tag in the .json file you can put anything, but there are color coding for some things and some values expand
  (registered color coded values & expansions)
-- AI Labels
-    - none -> Not at all
-    - some -> Some assistance
-    - all -> All with AI
+- AI usage (a number from 0 to 1)
+    - 0 -> no AI
+    - between 0 and 1 -> some AI
+    - 1 -> all AI
 - Progress labels
     - planned
     - active

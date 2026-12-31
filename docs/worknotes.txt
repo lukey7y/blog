@@ -1,0 +1,22 @@
+Date: Dec 31st, 2026 (first Entry ever for any Project BTW)
+Job: revising some choices in Project cards
+I have decided to not use cloud pages and instaed use github pages for hosting my webstie
+reason, code is aleready mirrored to github, why not use this feature. 
+
+added urls as possible code sources
+
+new AI usage scoring system.
+
+score every submodule induvisally and take the avrage
+
+sub module scoring
+
+ALL AI: 1
+Some AI but I did core logic: 0.5
+No AI: 0
+
+Job: Other page
+
+Other pages or information I need outside of cards:
+ * about me
+ * coding philosiphys

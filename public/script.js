@@ -1,9 +1,3 @@
-const AI_LABELS = {
-    none: "Not at all",
-    some: "Some assistance",
-    all: "All with AI",
-};
-
 const PROGRESS_LABELS = {
     planned: "Planned",
     active: "Active",
@@ -42,8 +36,11 @@ function progressTag({ progress }) {
     return createTag(progress, PROGRESS_LABELS[progress], `progress-${progress}`);
 }
 
+// aiUsage is a number from 0 (no AI) to 1 (all AI)
 function aiTag({ aiUsage }) {
-    return createTag(aiUsage, AI_LABELS[aiUsage], `ai-${aiUsage}`);
+    const valid = typeof aiUsage === "number" && aiUsage >= 0 && aiUsage <= 1;
+    const level = aiUsage === 0 ? "none" : aiUsage === 1 ? "all" : "some";
+    return createTag(aiUsage, valid ? aiUsage : undefined, `ai-${level}`);
 }
 
 // language is a comma-separated string, with one tag for each entry

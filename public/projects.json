@@ -4,7 +4,7 @@
         "description": "A website to show all the projects I have done",
         "language": "HTML, CSS, JS",
         "progress": "active",
-        "aiUsage": "all",
+        "aiUsage": 1.0,
         "started": "2026-12-28",
         "source": "https://github.com/lukey7y/blog"
     },
@@ -13,7 +13,7 @@
         "description": "A short description of what this project does.",
         "language": "JavaScript",
         "progress": "paused",
-        "aiUsage": "some",
+        "aiUsage": 0.5,
         "started": "2026-12-28",
         "source": "Download"
     },
@@ -22,7 +22,7 @@
         "description": "A short description of what this project does.",
         "language": "C",
         "progress": "done",
-        "aiUsage": "all",
+        "aiUsage": 1.0,
         "started": "2026-12-28",
         "finished": "2026-12-30",
         "source": "Download"
