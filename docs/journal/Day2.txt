@@ -12,3 +12,7 @@ Problem:
 	Updates: No updates
 Maybe I could use npm to solve this
 Also: all the coookies are coming from a css file, how and why.
+Asked cluade and cluade could not replicate it.
+
+used pnpm to load all libaries locally
+
