@@ -14,5 +14,30 @@ Maybe I could use npm to solve this
 Also: all the coookies are coming from a css file, how and why.
 Asked cluade and cluade could not replicate it.
 
-used pnpm to load all libaries locally
+used pnpm to load all libaries locally.
 
+Job: automate adding Projects
+
+Steps script will need to take:
+
+flowchart TD
+    A[Start script] --> B{"check if ~/Projects/blog exsists"}
+    B --> |doesn't exsist| C[git clone]
+    B --> |exsists| D[git pull]
+    C --> E
+    D --> E[Set up Project
+    1. create directory in blog
+    2. copy README.md to desc.md
+    3. add spot for it in json
+    4. fill in json data using
+        a. get date of first commit
+        b. ask for user input on everything else ]
+    E --> F[Ask about source]
+    F --> G[none]
+    F --> H[URL]
+    F --> I[Download]
+    I --> J[tar and xz]
+    J --> K[push with command pm push]
+    H --> K
+    G --> K
+    K --> L["end script"]

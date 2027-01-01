@@ -57,10 +57,7 @@ for each tag in the .json file you can put anything, but there are color coding 
 
 ## TO ADD (in order of priority):
 - tools to help manage the site
-- search indexing
-- about me page
-- coding philospies page
-- acsess to git 
+- search indexing 
 - holiday themes
 - easter eggs
 
