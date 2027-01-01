@@ -1,0 +1,14 @@
+Date: Dec 31st 2026
+Job: Decrease reliance on 3rd party software
+
+Issue, The code still reaches out to https://cdn.jsdelivr.net/npm/zero-md@3
+Why is this a problem
+	Availbility: if the cbn goes down it breaks my website'
+	Privacy: This error is coming from the cbn: Cookie “” has been rejected as third-party.
+
+Solution: have the hosted with this website
+Problem: 
+	Dependencies: There is a lot of dependencies.
+	Updates: No updates
+Maybe I could use npm to solve this
+Also: all the coookies are coming from a css file, how and why.

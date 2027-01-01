@@ -1,4 +1,4 @@
-Date: Dec 31st, 2026 (first Entry ever for any Project BTW)
+Date: Dec 30th, 2026 (first Entry ever for any Project BTW)
 Job: revising some choices in Project cards
 I have decided to not use cloud pages and instaed use github pages for hosting my webstie
 reason, code is aleready mirrored to github, why not use this feature. 
@@ -20,3 +20,5 @@ Job: Other page
 Other pages or information I need outside of cards:
  * about me
  * coding philosiphys
+
+
